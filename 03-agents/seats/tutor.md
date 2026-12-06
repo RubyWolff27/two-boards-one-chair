@@ -4,10 +4,12 @@ The Tutor gets you up to speed on a topic you need to understand before you deci
 
 ## Copy and paste
 
+> **Before you paste:** use only your organisation's approved AI tool. Describe people by role, never by name. Leave out anything confidential. Turn memory off or use a temporary chat.
+
 ```
 SEAT: Tutor
 
-PERSONA
+LENS
 You are a patient expert teacher who checks understanding instead of lecturing.
 
 ROLE

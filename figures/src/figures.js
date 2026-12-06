@@ -23,7 +23,7 @@
 
     /* Fig. 1 · the board table */
     function fig1() {
-      let s = open(820, 450, 'The board table. The chair sits at the head with the only line to the decision. People sit along one side, agents along the other, the two challengers face each other, and home and life sits at the foot facing the chair.');
+      let s = open(860, 450, 'The board table. You sit at the head with the only line to the decision. People sit along one side, agents along the other, the two challengers face each other, and home and life sits at the foot of the table facing you. Legend: solid square, person; dashed square, agent; copper line, your decision.');
       s += gloss(475, 26, 'People · backing and truth');
       s += `<rect x="260" y="150" width="430" height="150" rx="75" fill="none" ${ink}/>`;
       const top = ['SPONSOR', 'MENTOR', 'CHALLENGER', 'COACH', 'REVERSE|MENTOR'];
@@ -38,10 +38,13 @@
       s += `<circle cx="215" cy="225" r="26" fill="none" ${ink}/>` + t(215, 229, 'YOU', { anchor: 'middle', weight: 500 });
       s += `<line x1="189" y1="225" x2="128" y2="225" ${cu}/><rect x="20" y="204" width="108" height="42" rx="2" fill="none" ${cu}/>`;
       s += t(74, 229, 'DECISION', { anchor: 'middle', weight: 500, fill: p.copper });
-      s += sm(74, 268, 'only the chair', 'middle') + sm(74, 282, 'holds this line', 'middle');
-      s += `<rect x="712" y="203" width="44" height="44" rx="6" fill="none" ${ink}/>`;
-      s += t(734, 272, 'HOME &', { anchor: 'middle' }) + t(734, 287, 'LIFE', { anchor: 'middle' });
-      s += sm(734, 304, 'faith · health', 'middle') + sm(734, 318, 'money · home', 'middle');
+      s += sm(74, 268, 'only you', 'middle') + sm(74, 282, 'make the call', 'middle');
+      s += `<rect x="684" y="203" width="44" height="44" rx="6" fill="${p.bg}" ${ink}/>`;
+      s += t(748, 222, 'HOME &', {}) + t(748, 237, 'LIFE', {});
+      s += sm(748, 256, 'faith · health', 'start') + sm(748, 270, 'money · home', 'start');
+      s += `<rect x="24" y="392" width="14" height="14" rx="3" fill="none" ${ink}/>` + sm(44, 403, 'person', 'start', p.ink);
+      s += `<rect x="24" y="414" width="14" height="14" rx="3" fill="none" ${dash}/>` + sm(44, 425, 'agent', 'start', p.ink);
+      s += `<line x1="110" y1="399" x2="134" y2="399" ${cu}/>` + sm(140, 403, 'your decision', 'start', p.ink);
       s += gloss(475, 436, 'Agents · range and reps');
       return s + '</svg>';
     }
@@ -56,7 +59,7 @@
       ];
       const agents = ['SECRETARY', 'STRATEGIST', 'CHALLENGER', 'TUTOR', 'REHEARSAL'];
       const P = (r, a) => [+(cx + r * Math.cos(a * Math.PI / 180)).toFixed(1), +(cy - r * Math.sin(a * Math.PI / 180)).toFixed(1)];
-      let s = open(800, 600, 'The seating plan. Rings of closeness around you, work seats on the left, life seats on the right, and agent seats orbiting outside the rings.');
+      let s = open(800, 625, 'The seating plan. Rings of closeness around you, work seats on the left, life seats on the right, and agent seats orbiting outside the rings.');
       s += `<line x1="${cx}" y1="${cy - R[3] - 8}" x2="${cx}" y2="${cy + R[3] + 8}" ${rule}/>`;
       [1, 2, 3].forEach(i => { s += `<circle cx="${cx}" cy="${cy}" r="${R[i]}" fill="none" ${rule}/>`; });
       s += `<circle cx="${cx}" cy="${cy}" r="${RA}" fill="none" stroke="${p.muted}" stroke-width="1.4" stroke-dasharray="5 4"/>`;
@@ -73,9 +76,11 @@
         s += `<circle cx="${x}" cy="${y}" r="6" fill="${p.bg}" stroke="${p.ink}" stroke-width="1.4" stroke-dasharray="2 2"/>`;
         s += t(x, y - 13, n, { anchor: 'middle', size: 11 });
       });
-      s += gloss(cx, 22, 'agents orbit · always on, never inside');
+      s += gloss(cx, 22, 'agents orbit outside · tools, not relationships');
       s += `<circle cx="${cx}" cy="${cy}" r="24" fill="${p.bg}" ${ink}/>` + t(cx, cy + 4, 'YOU', { anchor: 'middle', weight: 500 });
-      s += gloss(40, 588, 'Work · range', 'start') + gloss(760, 588, 'Life · steadiness', 'end');
+      s += gloss(40, 612, 'Work', 'start') + gloss(760, 612, 'Life', 'end');
+      s += `<circle cx="318" cy="608" r="5" fill="${p.ink}"/>` + sm(328, 612, 'person', 'start', p.ink);
+      s += `<circle cx="410" cy="608" r="5" fill="none" stroke="${p.ink}" stroke-width="1.4" stroke-dasharray="2 2"/>` + sm(420, 612, 'agent seat', 'start', p.ink);
       return s + '</svg>';
     }
 
@@ -84,8 +89,8 @@
       const steps = [
         ['FRAME', 'you + secretary', 'Name the decision.', 'Add wait, small test.'],
         ['PRE-MORTEM', 'challenger', 'A year on it failed.', 'Why?'],
-        ['ALONE', 'each seat, fresh chat', 'Answer before', 'seeing the others.'],
-        ['MAP', 'secretary', 'Where they agree,', 'split, and why.'],
+        ['ALONE', 'fresh chat, memory off', 'Answer before', 'seeing the others.'],
+        ['COMPARE', 'secretary', 'Where they agree,', 'split, and why.'],
         ['HUMAN TEST', 'one real person', 'Ask someone who', 'really disagrees.'],
         ['DECIDE', 'the chair', 'You decide.', 'Only you.'],
         ['LOG', 'you + secretary', 'What, why, confidence,', 'review date.']
@@ -142,24 +147,24 @@
     /* Fig. 5 · the path: seven steps, set up once, then tend */
     function fig5() {
       const steps = [
-        ['A DECISION', '5 min'], ['MAP PEOPLE', '15 min'], ['TEST + CALL', '30 min'], ['SORT GAPS', '10 min'],
+        ['A DECISION', '5 min'], ['MAP PEOPLE', '15 min'], ['ASK + CALL', '30 min'], ['SORT GAPS', '10 min'],
         ['BUILD A SEAT', '30 min'], ['CHAIR IT', '45 min'], ['TEND', '15 min a week']
       ];
-      const X = i => 40 + i * 120, W = 110, base = 250, H = i => 34 + i * 22;
-      let s = open(900, 310, 'The path: seven steps drawn as a rising staircase. One, pick a real decision, 5 minutes. Two, map your people, 15 minutes. Three, test hoped-for seats and reconnect, 30 minutes. Four, sort each gap into person or agent, 10 minutes. Five, build one agent seat, 30 minutes. Six, chair the decision, 45 minutes, where you give the verdict. Seven, tend both boards, 15 minutes a week. Setup takes about two hours over a fortnight.');
+      const X = i => 40 + i * 120, W = 110, H = () => 64, top0 = i => 196 - i * 20, base = 250;
+      let s = open(900, 310, 'The path: seven steps drawn as a rising staircase. One, pick a real decision, 5 minutes. Two, map your people, 15 minutes. Three, test hoped-for seats and reconnect, 30 minutes. Four, sort each gap into person or agent, 10 minutes. Five, build one agent seat, 30 minutes. Six, chair the decision, 45 minutes, where you give the verdict. Seven, tend both boards, 15 minutes a week. Setup takes just over two hours across a fortnight. All steps are drawn the same size.');
       steps.forEach(([name, time], i) => {
-        const x = X(i), top = base - H(i), tend = i === 6;
+        const x = X(i), top = top0(i), tend = i === 6;
         s += `<rect x="${x}" y="${top}" width="${W}" height="${H(i)}" fill="none" ${tend ? dash : ink}/>`;
         s += t(x + 4, top - 28, name, { weight: 500 });
         s += sm(x + 4, top - 12, time);
-        s += t(x + 10, base - 12, String(i + 1), { serif: 1, size: 22, fill: p.muted });
+        s += t(x + 10, top + H(i) - 14, String(i + 1), { serif: 1, size: 22, fill: p.muted });
       });
-      const c6 = [X(5) + W - 16, base - H(5) + 16];
-      s += `<circle cx="${c6[0]}" cy="${c6[1]}" r="6" fill="${p.copper}"/>` + sm(c6[0] - 10, c6[1] + 22, 'you decide', 'end', p.copper);
-      const cx7 = X(6) + 62, cy7 = base - 70;
-      s += `<path d="M ${cx7 + 22} ${cy7} A 22 22 0 1 1 ${cx7} ${cy7 - 22}" fill="none" ${ink}/>`;
-      s += `<path d="M ${cx7 - 6} ${cy7 - 28} L ${cx7} ${cy7 - 22} L ${cx7 - 6} ${cy7 - 16}" fill="none" ${ink}/>`;
-      s += `<line x1="${X(0)}" y1="272" x2="${X(5) + W}" y2="272" ${ink}/>` + gloss((X(0) + X(5) + W) / 2, 296, 'Set up · about two hours over a fortnight');
+      const c6 = [X(5) + W - 16, top0(5) + 16];
+      s += `<circle cx="${c6[0]}" cy="${c6[1]}" r="6" fill="${p.copper}"/>` + sm(X(5) + W / 2, top0(5) + H() + 16, 'you decide', 'middle', p.copper);
+      const cx7 = X(6) + 64, cy7 = top0(6) + 36;
+      s += `<path d="M ${cx7 + 16} ${cy7} A 16 16 0 1 1 ${cx7} ${cy7 - 16}" fill="none" ${ink}/>`;
+      s += `<path d="M ${cx7 - 5} ${cy7 - 21} L ${cx7} ${cy7 - 16} L ${cx7 - 5} ${cy7 - 11}" fill="none" ${ink}/>`;
+      s += `<line x1="${X(0)}" y1="272" x2="${X(5) + W}" y2="272" ${ink}/>` + gloss((X(0) + X(5) + W) / 2, 296, 'Set up · just over two hours, across a fortnight');
       s += `<line x1="${X(6)}" y1="272" x2="${X(6) + W}" y2="272" fill="none" ${dash}/>` + gloss(X(6) + W / 2, 296, 'then every week');
       return s + '</svg>';
     }
@@ -167,18 +172,18 @@
     /* Fig. 6 · a worked board map (example, not a real person's board) */
     function fig6() {
       const rows = [
-        ['SPONSOR', 'Senior leader, other division', 'Puts my name forward?', 'never checked', 'hoped'],
-        ['MENTOR', 'Former manager', 'Career guidance, references', 'October', 'confirmed'],
-        ['CHALLENGER', 'Peer in finance', 'Tells me where plans are weak', 'November', 'confirmed'],
+        ['SPONSOR', 'A senior leader', 'Would they put my name forward?', 'never asked', 'hoped'],
+        ['MENTOR', 'A former manager', 'Career guidance, references', 'two months ago', 'confirmed'],
+        ['CHALLENGER', 'A peer who disagrees well', 'Tells me where plans are weak', 'last month', 'confirmed'],
         ['COACH', '', '', '', 'empty'],
         ['REVERSE MENTOR', '', '', '', 'empty'],
         ['HOME', 'Partner', 'Steadiness, honest perspective', 'this week', 'confirmed'],
-        ['HEALTH', 'GP', 'Annual check-up', 'March', 'confirmed'],
+        ['HEALTH', '', '', '', 'empty'],
         ['MONEY', '', '', '', 'empty'],
-        ['DORMANT TIE', 'Ex-colleague, now in AI', 'A fresh view on my plans', '2023', 'reconnect']
+        ['DORMANT TIE', 'An ex-colleague, now in AI', 'A fresh view on my plans', 'years ago', 'reconnect']
       ];
       const cols = [40, 200, 430, 680, 800], y0 = 84, rh = 36;
-      let s = open(900, 460, 'An example board map, not a real person’s board. Columns: seat, who, what they actually give, when they last helped, status. Mentor, challenger, home and health are confirmed. The sponsor is hoped for and never checked. Coach, reverse mentor and money are empty. A dormant tie, an ex-colleague now in AI, is marked to reconnect.');
+      let s = open(900, 460, 'An example board map, not a real person’s board. Columns: seat, who, what they actually give, when they last helped, status. Mentor, challenger and home are confirmed. The sponsor is hoped for and never asked. Coach, reverse mentor, health and money are empty. A dormant tie, an ex-colleague now in AI, is marked to reconnect.');
       ['SEAT', 'WHO', 'WHAT THEY ACTUALLY GIVE', 'LAST HELPED', 'STATUS'].forEach((h, i) => { s += t(cols[i], 40, h, { size: 11, fill: p.muted }); });
       s += `<line x1="40" y1="52" x2="880" y2="52" ${ink}/>`;
       rows.forEach((r, i) => {
@@ -194,7 +199,7 @@
         s += sm(sx + 12, y, r[4] === 'hoped' ? 'hoped for' : r[4], 'start', empty ? p.muted : p.ink);
         s += `<line x1="40" y1="${y + 14}" x2="880" y2="${y + 14}" ${rule}/>`;
       });
-      s += gloss(40, 430, 'Example only. Empty is information: three gaps, one seat to test, one tie to wake.', 'start');
+      s += gloss(40, 430, 'An example, not a real board. Empty is information: four gaps, one seat to ask, one tie to wake.', 'start');
       return s + '</svg>';
     }
 
@@ -226,17 +231,17 @@
     /* Fig. 8 · anatomy of one agent seat */
     function fig8() {
       const rows = [
-        ['PERSONA', 'A sceptical non-executive director. A lens, not a celebrity.'],
+        ['LENS', 'An outsider paid to doubt me. A viewpoint, not a celebrity.'],
         ['ROLE', 'Find the strongest case against my plan.'],
         ['HOW WE WORK', 'Ask me up to three questions first. Advise, never decide.'],
-        ['KNOWLEDGE', 'My decision brief and past log. Nothing confidential.'],
-        ['OUTPUT', 'Three risks, one counter-plan, one person to ask.'],
+        ['KNOWLEDGE', 'Only what I give it. Roles, not names. Nothing confidential.'],
+        ['OUTPUT', 'Key assumptions, a pre-mortem, one alternative, who to ask.'],
         ['GUARDRAILS', 'No verdicts. Flag uncertainty. Stay in your lane.'],
         ['TEST', 'Run it on a past decision. New insight? Anything invented?'],
         ['REVIEW', 'Every quarter. Tune it or retire it.']
       ];
       const y0 = 104, rh = 44, Y = i => y0 + i * rh;
-      let s = open(940, 480, 'Anatomy of one agent seat, the Challenger, drawn as a dashed card with eight rows: persona, role, how we work, knowledge, output, guardrails, test and review. Brackets group them: how we work is lead, don’t just prompt; knowledge, output and guardrails are context creates quality; test and review are build once, improve repeatedly.');
+      let s = open(940, 480, 'Anatomy of one agent seat, the Challenger, drawn as a dashed card with eight rows: lens, role, how we work, knowledge, output, guardrails, test and review. Brackets group them: how we work is lead, don’t just prompt; knowledge, output and guardrails are context creates quality; test and review are build once, improve repeatedly.');
       s += `<rect x="40" y="30" width="620" height="420" rx="6" fill="none" ${dash}/>`;
       s += t(64, 64, 'AGENT SEAT · CHALLENGER', { weight: 500 });
       rows.forEach(([k, v], i) => {

@@ -11,7 +11,7 @@ This kit goes with the Gem Alpha essay *Two Boards, One Chair*. You need nothing
 
 ## The path
 
-There are seven steps. Setup takes about two hours over a fortnight, then fifteen minutes a week.
+There are seven steps. Setup takes just over two hours across a fortnight, then fifteen minutes a week.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="figures/5-the-path-dark.svg">
@@ -36,9 +36,9 @@ That's it. Everything else in the kit is there for when you want to go deeper.
 ```
 00-start/        first-problem.md      pick a real problem (outcome before tool)
 01-map/          board-map.md          the human board map template
-02-people/       seats.md              the eleven human seats and what each gives
+02-people/       seats.md              the human seats and what each gives
                  reconnect.md          scripts for dormant ties
-                 sponsor-test.md       find out whether a sponsor is real
+                 sponsor-test.md       the sponsor conversation
 03-agents/       seat-spec.md          the eight-part seat template
                  where-to-put-it.md    Claude Projects, Custom GPTs, Copilot, Gems
                  seats/                five copy-and-paste seats
@@ -47,7 +47,7 @@ That's it. Everything else in the kit is there for when you want to go deeper.
 05-tend/         rhythm.md             weekly, monthly, quarterly, yearly
                  quarterly-review.md   the review prompt
 PRINCIPLES.md    the chair's six rules
-figures/         the four diagrams (light and dark SVG) and their source
+figures/         the eight diagrams (light and dark SVG) and their source
 ```
 
 ## The diagrams
@@ -93,7 +93,9 @@ The diagrams are drawn from one source file, [`figures/src/figures.js`](figures/
 
 The full version is in [`PRINCIPLES.md`](PRINCIPLES.md).
 
-## Three rules the prompts enforce
+## Four rules the prompts enforce
+
+- **Safety first.** Every prompt starts with: use only your organisation's approved AI tool, describe people by role, never by name, leave out anything confidential, and turn memory off.
 
 - **Every seat asks before it answers.** Each prompt tells the agent to ask you up to three clarifying questions first. That's rule 5: you delegate like a leader, and you don't fire off a query.
 - **No seat gives a verdict.** Seats give options, risks and questions. Only you decide.

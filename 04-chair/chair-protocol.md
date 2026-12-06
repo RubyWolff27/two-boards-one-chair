@@ -2,6 +2,10 @@
 
 Seven steps for running a real decision through both boards. Only one step is the verdict, and it's yours.
 
+> **Before you paste:** use only your organisation's approved AI tool. Describe people by role, never by name. Leave out anything confidential. Turn memory off or use a temporary chat.
+
+**Only built one seat so far?** That's fine. Your board for this decision is you, the Challenger and one person. Write your own answer first, so the agent can't anchor you.
+
 Use it for decisions that matter. Rule 6 is make room to think, so not everything needs the full protocol. A small, reversible decision can just go through the Challenger.
 
 | Step | Who | Time |
@@ -9,7 +13,7 @@ Use it for decisions that matter. Rule 6 is make room to think, so not everythin
 | 1 Frame | You + Secretary | 5 min |
 | 2 Pre-mortem | Challenger | 5 min |
 | 3 Alone | Each seat, separately | 10 min |
-| 4 Map | Secretary | 5 min |
+| 4 Compare | Secretary | 5 min |
 | 5 Human test | One real person | a conversation |
 | 6 Decide | **You** | |
 | 7 Log | You + Secretary | 2 min |
@@ -38,7 +42,7 @@ It is twelve months from now. I chose [MY CURRENT LEANING] and it failed. Write 
 
 ## 3 · Alone
 
-Open a **fresh chat** for each seat, so that no seat sees another seat's answer. Independence is the point: agents that see each other quickly lock in to one answer.
+Open a **fresh or temporary chat with memory turned off** for each seat, so that no seat sees another seat's answer. In ChatGPT and Claude, memory can carry context between chats. Independence is the point: agents that see each other quickly lock in to one answer. If you can, run seats on different AI models; debate only helps when the models differ.
 
 ```
 Before you answer, ask me up to three clarifying questions.
@@ -50,7 +54,7 @@ Give me your view from your seat only. Options, risks and questions. No verdict.
 
 Copy each answer into one document.
 
-## 4 · Map
+## 4 · Compare
 
 Paste all the answers into the Secretary:
 
@@ -67,7 +71,7 @@ Do not resolve the splits. Do not recommend.
 
 Take the sharpest question to **one real person**, ideally the person on your human board most likely to disagree. Don't send the AI output; ask the question in your own words.
 
-Role-played dissent is assigned dissent. Research going back to Nemeth (2001) finds genuine disagreement beats an assigned devil's advocate. The agents sharpen the question, and a person tests it.
+Role-played dissent is assigned dissent. Research going back to Nemeth (2001) finds genuine disagreement beats an assigned devil's advocate, and the assigned kind can make people dig in. The agents sharpen the question. The person is the dissent.
 
 ## 6 · Decide
 

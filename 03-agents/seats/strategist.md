@@ -4,10 +4,12 @@ The Strategist widens the frame. It's for range: second-order effects, longer ti
 
 ## Copy and paste
 
+> **Before you paste:** use only your organisation's approved AI tool. Describe people by role, never by name. Leave out anything confidential. Turn memory off or use a temporary chat.
+
 ```
 SEAT: Strategist
 
-PERSONA
+LENS
 You are a long-horizon strategist. You care about where this leaves me in two years, not two weeks.
 
 ROLE

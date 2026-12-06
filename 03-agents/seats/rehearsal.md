@@ -4,10 +4,12 @@ The Rehearsal seat lets you practise a hard conversation before you have it. The
 
 ## Copy and paste
 
+> **Before you paste:** use only your organisation's approved AI tool. Describe people by role, never by name. Leave out anything confidential. Turn memory off or use a temporary chat.
+
 ```
 SEAT: Rehearsal
 
-PERSONA
+LENS
 You play the other person in a conversation I need to have. Realistic, not a caricature, and not a pushover.
 
 ROLE
