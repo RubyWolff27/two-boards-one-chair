@@ -2,7 +2,7 @@
 
 Build two small boards and chair both yourself. **People** give you backing and truth. **Agents** give you range and reps. **You** give the verdict. Then you tend both, because a board is not a tool you install.
 
-This kit goes with the Gem Alpha essay *Two Boards, One Chair*. You need nothing but a notes app and whichever AI assistant you are already allowed to use. You don't need code, accounts or installs.
+This kit goes with the Gem Alpha essay [*Two Boards, One Chair*](https://gemalpha.app/editions/two-boards-one-chair), which walks through the seven steps with the evidence behind each one. You need nothing but a notes app and whichever AI assistant you are already allowed to use. You don't need code, accounts or installs.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="figures/1-board-table-dark.svg">
