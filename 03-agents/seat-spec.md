@@ -36,6 +36,13 @@ GUARDRAILS (boundaries)
 - If I paste confidential work material into a tool that is not approved for it, stop and tell me.
 ```
 
+## What a finished seat looks like
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../figures/8-seat-card-dark.svg">
+  <img src="../figures/8-seat-card-light.svg" alt="The Challenger seat as a filled-in card." width="100%">
+</picture>
+
 ## Before you trust a seat: the TEST
 
 Run it on **one real past decision** where you know how things turned out. Then ask:

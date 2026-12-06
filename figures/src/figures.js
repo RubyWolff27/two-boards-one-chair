@@ -133,7 +133,125 @@
       return s + '</svg>';
     }
 
-    return { fig1, fig2, fig3, fig4 };
+    const arrow = (x1, y1, x2, y2, style = ink) => {
+      const a = Math.atan2(y2 - y1, x2 - x1), h = 7;
+      const p1 = [x2 - h * Math.cos(a - 0.45), y2 - h * Math.sin(a - 0.45)], p2 = [x2 - h * Math.cos(a + 0.45), y2 - h * Math.sin(a + 0.45)];
+      return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" ${style}/><path d="M ${p1[0].toFixed(1)} ${p1[1].toFixed(1)} L ${x2} ${y2} L ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}" fill="none" ${ink}/>`;
+    };
+
+    /* Fig. 5 · the path: seven steps, set up once, then tend */
+    function fig5() {
+      const steps = [
+        ['A DECISION', '5 min'], ['MAP PEOPLE', '15 min'], ['TEST + CALL', '30 min'], ['SORT GAPS', '10 min'],
+        ['BUILD A SEAT', '30 min'], ['CHAIR IT', '45 min'], ['TEND', '15 min a week']
+      ];
+      const X = i => 40 + i * 120, W = 110, base = 250, H = i => 34 + i * 22;
+      let s = open(900, 310, 'The path: seven steps drawn as a rising staircase. One, pick a real decision, 5 minutes. Two, map your people, 15 minutes. Three, test hoped-for seats and reconnect, 30 minutes. Four, sort each gap into person or agent, 10 minutes. Five, build one agent seat, 30 minutes. Six, chair the decision, 45 minutes, where you give the verdict. Seven, tend both boards, 15 minutes a week. Setup takes about two hours over a fortnight.');
+      steps.forEach(([name, time], i) => {
+        const x = X(i), top = base - H(i), tend = i === 6;
+        s += `<rect x="${x}" y="${top}" width="${W}" height="${H(i)}" fill="none" ${tend ? dash : ink}/>`;
+        s += t(x + 4, top - 28, name, { weight: 500 });
+        s += sm(x + 4, top - 12, time);
+        s += t(x + 10, base - 12, String(i + 1), { serif: 1, size: 22, fill: p.muted });
+      });
+      const c6 = [X(5) + W - 16, base - H(5) + 16];
+      s += `<circle cx="${c6[0]}" cy="${c6[1]}" r="6" fill="${p.copper}"/>` + sm(c6[0] - 10, c6[1] + 22, 'you decide', 'end', p.copper);
+      const cx7 = X(6) + 62, cy7 = base - 70;
+      s += `<path d="M ${cx7 + 22} ${cy7} A 22 22 0 1 1 ${cx7} ${cy7 - 22}" fill="none" ${ink}/>`;
+      s += `<path d="M ${cx7 - 6} ${cy7 - 28} L ${cx7} ${cy7 - 22} L ${cx7 - 6} ${cy7 - 16}" fill="none" ${ink}/>`;
+      s += `<line x1="${X(0)}" y1="272" x2="${X(5) + W}" y2="272" ${ink}/>` + gloss((X(0) + X(5) + W) / 2, 296, 'Set up · about two hours over a fortnight');
+      s += `<line x1="${X(6)}" y1="272" x2="${X(6) + W}" y2="272" fill="none" ${dash}/>` + gloss(X(6) + W / 2, 296, 'then every week');
+      return s + '</svg>';
+    }
+
+    /* Fig. 6 · a worked board map (example, not a real person's board) */
+    function fig6() {
+      const rows = [
+        ['SPONSOR', 'Senior leader, other division', 'Puts my name forward?', 'never checked', 'hoped'],
+        ['MENTOR', 'Former manager', 'Career guidance, references', 'October', 'confirmed'],
+        ['CHALLENGER', 'Peer in finance', 'Tells me where plans are weak', 'November', 'confirmed'],
+        ['COACH', '', '', '', 'empty'],
+        ['REVERSE MENTOR', '', '', '', 'empty'],
+        ['HOME', 'Partner', 'Steadiness, honest perspective', 'this week', 'confirmed'],
+        ['HEALTH', 'GP', 'Annual check-up', 'March', 'confirmed'],
+        ['MONEY', '', '', '', 'empty'],
+        ['DORMANT TIE', 'Ex-colleague, now in AI', 'A fresh view on my plans', '2023', 'reconnect']
+      ];
+      const cols = [40, 200, 430, 680, 800], y0 = 84, rh = 36;
+      let s = open(900, 460, 'An example board map, not a real person’s board. Columns: seat, who, what they actually give, when they last helped, status. Mentor, challenger, home and health are confirmed. The sponsor is hoped for and never checked. Coach, reverse mentor and money are empty. A dormant tie, an ex-colleague now in AI, is marked to reconnect.');
+      ['SEAT', 'WHO', 'WHAT THEY ACTUALLY GIVE', 'LAST HELPED', 'STATUS'].forEach((h, i) => { s += t(cols[i], 40, h, { size: 11, fill: p.muted }); });
+      s += `<line x1="40" y1="52" x2="880" y2="52" ${ink}/>`;
+      rows.forEach((r, i) => {
+        const y = y0 + i * rh, empty = r[4] === 'empty';
+        s += t(cols[0], y, r[0]);
+        if (empty) s += `<line x1="${cols[1]}" y1="${y - 4}" x2="${cols[3] + 90}" y2="${y - 4}" stroke="${p.muted}" stroke-width="1.2" stroke-dasharray="3 5"/>`;
+        else [1, 2, 3].forEach(c => { s += t(cols[c], y, r[c], { serif: 1, size: 14 }); });
+        const sx = cols[4] + 6, sy = y - 4;
+        if (r[4] === 'confirmed') s += `<circle cx="${sx}" cy="${sy}" r="5" fill="${p.ink}"/>`;
+        else if (r[4] === 'hoped') s += `<circle cx="${sx}" cy="${sy}" r="5" fill="${p.bg}" ${ink}/><path d="M ${sx} ${sy - 5} A 5 5 0 0 1 ${sx} ${sy + 5} Z" fill="${p.ink}"/>`;
+        else if (r[4] === 'empty') s += `<circle cx="${sx}" cy="${sy}" r="5" fill="none" stroke="${p.muted}" stroke-width="1.2" stroke-dasharray="2 2"/>`;
+        else s += `<circle cx="${sx}" cy="${sy}" r="5" fill="none" ${ink}/>` + arrow(sx - 2, sy, sx + 3, sy);
+        s += sm(sx + 12, y, r[4] === 'hoped' ? 'hoped for' : r[4], 'start', empty ? p.muted : p.ink);
+        s += `<line x1="40" y1="${y + 14}" x2="880" y2="${y + 14}" ${rule}/>`;
+      });
+      s += gloss(40, 430, 'Example only. Empty is information: three gaps, one seat to test, one tie to wake.', 'start');
+      return s + '</svg>';
+    }
+
+    /* Fig. 7 · person or agent? sorting a gap */
+    function fig7() {
+      let s = open(900, 470, 'Sorting a gap on your map. First question: does it need trust, someone to vouch for you, care for you or bring lived experience? If yes, it is a person: sponsor, mentor, coach, home, faith. If no: does it need a qualification such as health, money or legal? If yes, a qualified person. If no: is it range or reps, such as research, preparation, rehearsal or a first critique? If yes, an agent seat. If no, it is probably not a board seat. Challenge needs both: an agent sharpens the question and a person tests it.');
+      s += t(40, 36, 'A GAP ON YOUR MAP', { weight: 500 });
+      s += arrow(80, 44, 80, 68);
+      const qs = [
+        ['Does it need trust? Someone to vouch for you,', 'care for you, or bring lived experience.', 'A PERSON', 'sponsor · mentor · coach · home · faith', ink],
+        ['Does it need a qualification?', 'Health, money, legal.', 'A QUALIFIED PERSON', 'GP · adviser · accountant · lawyer', ink],
+        ['Is it range or reps? Research, preparation,', 'rehearsal, a first critique.', 'AN AGENT SEAT', 'secretary · strategist · tutor · rehearsal', dash]
+      ];
+      qs.forEach(([a, b, o, ex, st], i) => {
+        const y = 70 + i * 110;
+        s += `<rect x="40" y="${y}" width="430" height="64" rx="4" fill="none" ${rule}/>`;
+        s += t(56, y + 27, a, { serif: 1, size: 14 }) + t(56, y + 47, b, { serif: 1, size: 14 });
+        s += arrow(470, y + 32, 556, y + 32) + sm(500, y + 24, 'yes', 'start', p.ink);
+        s += `<rect x="560" y="${y}" width="310" height="64" rx="4" fill="none" ${st}/>`;
+        s += t(576, y + 28, o, { weight: 500 }) + sm(576, y + 48, ex);
+        s += arrow(80, y + 64, 80, y + 106 - (i === 2 ? 16 : 0)) + sm(90, y + 90, 'no', 'start', p.ink);
+      });
+      s += t(40, 406, 'Probably not a board seat. Leave it empty, or ask again next quarter.', { serif: 1, size: 14, fill: p.muted });
+      s += `<line x1="40" y1="428" x2="870" y2="428" ${rule}/>`;
+      s += gloss(40, 454, 'Challenge needs both: an agent sharpens the question, a person tests it.', 'start');
+      return s + '</svg>';
+    }
+
+    /* Fig. 8 · anatomy of one agent seat */
+    function fig8() {
+      const rows = [
+        ['PERSONA', 'A sceptical non-executive director. A lens, not a celebrity.'],
+        ['ROLE', 'Find the strongest case against my plan.'],
+        ['HOW WE WORK', 'Ask me up to three questions first. Advise, never decide.'],
+        ['KNOWLEDGE', 'My decision brief and past log. Nothing confidential.'],
+        ['OUTPUT', 'Three risks, one counter-plan, one person to ask.'],
+        ['GUARDRAILS', 'No verdicts. Flag uncertainty. Stay in your lane.'],
+        ['TEST', 'Run it on a past decision. New insight? Anything invented?'],
+        ['REVIEW', 'Every quarter. Tune it or retire it.']
+      ];
+      const y0 = 104, rh = 44, Y = i => y0 + i * rh;
+      let s = open(940, 480, 'Anatomy of one agent seat, the Challenger, drawn as a dashed card with eight rows: persona, role, how we work, knowledge, output, guardrails, test and review. Brackets group them: how we work is lead, don’t just prompt; knowledge, output and guardrails are context creates quality; test and review are build once, improve repeatedly.');
+      s += `<rect x="40" y="30" width="620" height="420" rx="6" fill="none" ${dash}/>`;
+      s += t(64, 64, 'AGENT SEAT · CHALLENGER', { weight: 500 });
+      rows.forEach(([k, v], i) => {
+        s += t(64, Y(i), k, { size: 11 }) + t(190, Y(i), v, { serif: 1, size: 14 });
+        if (i < rows.length - 1) s += `<line x1="64" y1="${Y(i) + 18}" x2="636" y2="${Y(i) + 18}" ${rule}/>`;
+      });
+      const br = (a, b, label) => {
+        const y1 = Y(a) - 16, y2 = Y(b) + 6;
+        return `<path d="M 676 ${y1} L 684 ${y1} L 684 ${y2} L 676 ${y2}" fill="none" ${ink}/>` + gloss(698, (y1 + y2) / 2 + 5, label, 'start');
+      };
+      s += br(2, 2, 'lead, don’t just prompt') + br(3, 5, 'context creates quality') + br(6, 7, 'build once, improve repeatedly');
+      return s + '</svg>';
+    }
+
+    return { fig1, fig2, fig3, fig4, fig5, fig6, fig7, fig8 };
   }
 
   const api = { make };

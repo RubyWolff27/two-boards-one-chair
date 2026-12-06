@@ -12,7 +12,7 @@ const palettes = {
   light: { bg: '#f6f1e7', ink: '#1d1b18', muted: '#6b645a', rule: '#d6ccba', copper: '#a9582a', bgRect: true },
   dark: { bg: '#191714', ink: '#efe8dc', muted: '#a8a093', rule: '#3b362f', copper: '#e0904f', bgRect: true }
 };
-const names = { fig1: '1-board-table', fig2: '2-seating-plan', fig3: '3-chair-protocol', fig4: '4-tending-rhythm' };
+const names = { fig1: '1-board-table', fig2: '2-seating-plan', fig3: '3-chair-protocol', fig4: '4-tending-rhythm', fig5: '5-the-path', fig6: '6-map-example', fig7: '7-person-or-agent', fig8: '8-seat-card' };
 
 for (const [mode, p] of Object.entries(palettes)) {
   const f = make(p);

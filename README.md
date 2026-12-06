@@ -9,6 +9,15 @@ This kit goes with the Gem Alpha essay *Two Boards, One Chair*. You need nothing
   <img src="figures/1-board-table-light.svg" alt="The board table: people on one side, agents on the other, and only the chair has a line to the decision." width="100%">
 </picture>
 
+## The path
+
+There are seven steps. Setup takes about two hours over a fortnight, then fifteen minutes a week.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/5-the-path-dark.svg">
+  <img src="figures/5-the-path-light.svg" alt="The path: seven steps, from a real decision to tending both boards." width="100%">
+</picture>
+
 ## The 30-minute quickstart
 
 | Minutes | Do this | File |
@@ -41,13 +50,20 @@ PRINCIPLES.md    the chair's six rules
 figures/         the four diagrams (light and dark SVG) and their source
 ```
 
-## The four diagrams
+## The diagrams
 
 **Where each seat sits.** Distance from you shows how close the tie is. Work seats sit on one side and life seats on the other. Agents orbit outside: always on, never in the inner circle.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="figures/2-seating-plan-dark.svg">
   <img src="figures/2-seating-plan-light.svg" alt="Seating plan: rings of closeness around you, with work seats on the left, life seats on the right, and agents orbiting outside." width="100%">
+</picture>
+
+**Person or agent?** Three questions sort every gap on your map.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/7-person-or-agent-dark.svg">
+  <img src="figures/7-person-or-agent-light.svg" alt="Person or agent: trust needs a person, a qualification needs a qualified person, range and reps can be an agent." width="100%">
 </picture>
 
 **The chair protocol.** There are seven steps. Agents sharpen the question, a person tests it, and only you decide. The prompts for every step are in [`04-chair/chair-protocol.md`](04-chair/chair-protocol.md).

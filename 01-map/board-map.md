@@ -23,6 +23,15 @@ Write one line per person who has **actually** helped you in the last year. Nobo
 - **Middle:** monthly to quarterly.
 - **Outer:** occasional, dormant, or someone you admire from a distance.
 
+## A worked example
+
+This is an example, not a real person's board.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../figures/6-map-example-dark.svg">
+  <img src="../figures/6-map-example-light.svg" alt="An example board map with confirmed, hoped for, empty and reconnect seats." width="100%">
+</picture>
+
 ## Read the map
 
 1. **Count the empties.** Empty is information. A first map shows more gaps than names, and that's the map doing its job.
