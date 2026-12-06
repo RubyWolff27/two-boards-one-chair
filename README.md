@@ -95,4 +95,4 @@ This kit is the human-and-agent board module for [Harness in a Box](https://gith
 
 ## Licence and contributions
 
-A licence will be added before this repo goes public. Improvements are welcome as pull requests. Please don't add famous-person personas: the kit's rule is seats, not celebrities.
+The text, templates, prompts and diagrams are licensed [CC BY 4.0](LICENSE): use and adapt them freely, with credit to Ruby Wolff and a link back here. The diagram code in `figures/` is [MIT](figures/LICENSE). Improvements are welcome as pull requests. Please don't add famous-person personas: the kit's rule is seats, not celebrities.
